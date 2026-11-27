@@ -1,0 +1,51 @@
+version: "3.8"
+
+services:
+  web:
+    image: "torespont-web:${IMAGE_TAG:-demo}"
+    ports:
+      - target: 8080
+        published: 8080
+        protocol: tcp
+        mode: ingress
+    networks: [front]
+    deploy:
+      replicas: 1
+      restart_policy: {condition: any, delay: 1s}
+      update_config: {parallelism: 1, order: start-first, failure_action: rollback}
+
+  api:
+    image: "torespont-api:${IMAGE_TAG:-demo}"
+    environment:
+      TASK_ID: "{{.Task.ID}}"
+      TASK_SLOT: "{{.Task.Slot}}"
+    networks: [front, data]
+    secrets: [store_token]
+    deploy:
+      replicas: 3
+      endpoint_mode: vip
+      restart_policy: {condition: any, delay: 1s}
+      update_config: {parallelism: 1, order: start-first, failure_action: rollback}
+
+  db:
+    image: "torespont-db:${IMAGE_TAG:-demo}"
+    networks: [data]
+    secrets: [store_token]
+    volumes: [votes:/data]
+    deploy:
+      replicas: 1
+      placement:
+        constraints: [node.labels.torespont_store == true]
+      restart_policy: {condition: any, delay: 1s}
+      update_config: {parallelism: 1, order: stop-first, failure_action: rollback}
+      rollback_config: {parallelism: 1, order: stop-first}
+
+networks:
+  front: {driver: overlay}
+  data: {driver: overlay, internal: true}
+
+volumes:
+  votes: {driver: local}
+
+secrets:
+  store_token: {external: true, name: torespont_store_token}

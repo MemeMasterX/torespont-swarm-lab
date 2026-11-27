@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102c27"><title>Töréspont · Szavazólabor</title>
+<link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header class="mast"><div class="wrap top"><div class="brand"><img src="/icon.svg" width="36" height="36" alt="">Töréspont</div><span class="mast-note">Elosztott rendszerek laborja</span></div></header>
+<main class="wrap"><div class="intro"><div><p class="over">Közönségkísérlet</p><h1>Túléli a szavazat<br>egy replika kiesését?</h1></div><p class="intro-copy">Szavazz, őrizd meg a nyugtád, majd a leállítás után olvasd vissza ugyanazt a rekordot.</p></div>
+<div class="grid">
+<section class="paper ballot"><h2>Mi lesz a nyugtáddal?</h2><p class="muted">Válassz, mielőtt leállítunk egy API-példányt.</p>
+<form id="vote"><fieldset><legend class="sr">Jóslatod</legend>
+<label><input type="radio" name="choice" value="same" checked><span>Ugyanazt a nyugtát kapom vissza.</span></label>
+<label><input type="radio" name="choice" value="changed"><span>Új azonosítóval kapom vissza.</span></label>
+<label><input type="radio" name="choice" value="missing"><span>Eltűnik a szavazatom.</span></label>
+</fieldset><button id="submit" type="submit">Szavazat mentése <b aria-hidden="true">↗</b></button></form>
+<p class="message" id="feedback" role="status"></p>
+<div id="receipt" hidden><p class="over">Adatbázisban rögzített nyugta</p><code id="receipt-id"></code>
+<dl class="receipt-info"><dt>Elmentette</dt><dd id="writer"></dd><dt>Mentés ideje</dt><dd id="saved"></dd><dt>Visszaolvasta</dt><dd id="reader">—</dd></dl>
+<button class="outline" type="button" id="read">Nyugta visszaolvasása <b aria-hidden="true">↻</b></button></div>
+</section>
+<section class="instrument"><div class="section-head"><h2>API-műszerfal</h2><span class="status" id="status">Kapcsolódás</span></div>
+<div class="trace-head"><span>HTTP-válaszidő</span><strong><span id="latency">—</span> <small>ms</small></strong></div>
+<canvas id="trace" width="640" height="146" role="img" aria-label="Az utolsó 60 API-próba válaszideje. A hibákat piros kereszt jelzi."></canvas>
+<div class="axis"><span>Utolsó 60 próba</span><span id="scale">—</span></div>
+<div class="meters"><div><span>Válaszoló példány</span><strong id="instances">—</strong></div><div><span>Hibás próba</span><strong id="failures">—</strong></div><div><span>p95 idő</span><strong id="p95">—</strong></div></div>
+<h3>Kérések példányonként</h3><div id="replicas" class="replicas">Az első válaszra várunk.</div>
+<p class="fine">Másodpercenkénti böngészőpróba. Az eloszlás az utolsó 60 mintát mutatja.</p>
+</section>
+<section class="paper results"><div class="section-head"><h2>A terem jóslatai</h2><span class="tag" id="total">— szavazat</span></div>
+<div id="results"></div><p id="store-status" class="fine muted" role="status">Adatok betöltése…</p>
+</section>
+<section class="notes"><p class="over">Mit figyelj?</p><h2>A sorszám visszatérhet.<br>A példányazonosító megváltozik.</h2><p>A Swarm egy üresen maradt helyre új feladatot indíthat. A műszerfal ezért a replika sorszáma mellett a feladatazonosító elejét is kiírja.</p></section>
+</div></main>
+<footer><div class="wrap foot"><strong>Töréspont</strong><span>Szavazólabor · Docker Swarm</span></div></footer>
+</body></html>

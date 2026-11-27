@@ -1,0 +1,21 @@
+Store listening on ('127.0.0.1', 59879)
+Api listening on ('127.0.0.1', 34875)
+Api listening on ('127.0.0.1', 44549)
+Api listening on ('127.0.0.1', 51871)
+PASS  Az új adatbázis üres.
+PASS  Mindhárom API-folyamat kiszolgált kérést.
+PASS  24 párhuzamos kérésből egy hozott létre rekordot.
+PASS  Mind a 24 válasz pontosan ugyanazt a nyugtát adta.
+PASS  Más tartalom azonos kulccsal 409-et ad.
+PASS  Hibás kulcsra 400 érkezik.
+PASS  Idegen válaszlehetőségre 400 érkezik.
+PASS  Az adattár elutasítja a kulcs nélküli hozzáférést.
+PASS  Az összesítésben pontosan egy szavazat van.
+PASS  Ismeretlen nyugtára 404 érkezik.
+PASS  Az író API leállítása után egy túlélő visszaolvasta a nyugtát.
+Api listening on ('127.0.0.1', 44549)
+PASS  A kézzel újraindított API új példányazonosítót kapott.
+PASS  Leállított adattárnál az adatút 503-at, az API-próba 200-at ad.
+Store listening on ('127.0.0.1', 59879)
+PASS  Az adattár újraindítása után a teljes nyugta megmaradt.
+{"mode": "local-process", "concurrent_posts": 24, "new_records": 1, "receipt": {"id": "24426590-27e4-48ad-a6ee-4ab2ca3a8c21", "choice": "same", "writer": "385fa09dcc324a97b0b839aeb2059836", "slot": "2", "saved_at": "2026-11-27T18:10:30.832+00:00"}}
