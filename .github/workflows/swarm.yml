@@ -1,0 +1,28 @@
+name: Valódi Swarm-próba
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  swarm:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Alkalmazásteszt helyi folyamatokkal
+        run: python3 scripts/check.py
+      - name: Képek építése és stack deploy
+        run: bash scripts/deploy.sh
+      - name: Skálázás, író replika kiesése és tartósság
+        run: python3 scripts/experiment.py
+      - name: Szavazás asztali és mobil nézetben
+        run: python3 scripts/browser_check.py
+      - name: Swarm állapota hiba esetén
+        if: failure()
+        run: docker stack ps --no-trunc torespont || true
+      - name: Mérési jegyzőkönyv
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: swarm-meres
+          path: evidence/swarm-*.json
+          if-no-files-found: warn

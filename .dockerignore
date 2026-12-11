@@ -1,0 +1,11 @@
+*
+!api/
+!api/server.py
+!db/
+!db/server.py
+!shared/
+!shared/wire.py
+!web/
+!web/server.mjs
+!web/public/
+!web/public/**
